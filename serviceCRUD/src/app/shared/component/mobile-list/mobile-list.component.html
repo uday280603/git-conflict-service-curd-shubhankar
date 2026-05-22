@@ -1,4 +1,4 @@
-<div class="card">
+<div class="card" *ngIf="getAllMobiles.length >0; else nodata">
   <div class="card-body">
     <div class="table-responsive">
       <table class="table table-bordered">
@@ -23,10 +23,14 @@
             <td>{{ mobile.storage }}</td>
             <td>{{ mobile.isAvailable ? "Yes" : "No" }}</td>
             <td>
-              <button mat-raised-button color="primary">Edit</button>
+              <button
+              (click)="onEditmob(mobile)"
+              mat-raised-button color="primary">Edit</button>
             </td>
             <td>
-              <button mat-raised-button color="warn">Remove</button>
+              <button
+              (click)="onremove(mobile.mobileId)"
+              mat-raised-button color="warn">Remove</button>
             </td>
           </tr>
         </tbody>
@@ -34,3 +38,6 @@
     </div>
   </div>
 </div>
+<ng-template #nodata>
+  <p class="alert alert-success">no any mobile found</p>
+</ng-template>

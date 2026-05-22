@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, Injectable, OnInit } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-get-confirmation',
@@ -6,10 +7,17 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./get-confirmation.component.scss']
 })
 export class GetConfirmationComponent implements OnInit {
-
-  constructor() { }
+ msg !: string
+  constructor(
+    private _matdialogref : MatDialogRef<GetConfirmationComponent>,
+    @Inject(MAT_DIALOG_DATA) data: string
+  ) {this.msg = data }
 
   ngOnInit(): void {
+  }
+
+  onclose(flag: boolean){
+    this._matdialogref.close(flag)
   }
 
 }

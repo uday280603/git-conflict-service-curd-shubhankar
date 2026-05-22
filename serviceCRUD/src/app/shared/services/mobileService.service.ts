@@ -1,11 +1,13 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { Observable, of, Subject } from 'rxjs';
 import { Imobile, IresMobile } from '../model/Imobile';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Mobileservice {
+
+  editMobile$ : Subject<Imobile> = new Subject<Imobile>()
 
   mobileArr = [
     {
@@ -42,5 +44,28 @@ export class Mobileservice {
         data : newObj
     })
 
+  }
+
+  editobj(mobile : Imobile){
+    this.editMobile$.next(mobile)
+  }
+
+
+  onUpdate(updatedobj: Imobile): Observable<IresMobile>{
+    let getIndex = this.mobileArr.findIndex(t =>t.mobileId === updatedobj.mobileId)
+    this.mobileArr[getIndex] = updatedobj
+    return of ({
+      msg: `new mobile with id ${updatedobj.mobileId} is updated sussessfully`,
+      data : updatedobj
+    })
+  }
+
+  onremove(remove : number): Observable<IresMobile>{
+    let getIndex = this.mobileArr.findIndex(t =>t.mobileId === remove)
+     let arr = this.mobileArr.splice(getIndex,1)
+    return of({
+      msg: `The mobile with id ${remove} is removed successfully`,
+      data : arr[0]
+    })
   }
 }
