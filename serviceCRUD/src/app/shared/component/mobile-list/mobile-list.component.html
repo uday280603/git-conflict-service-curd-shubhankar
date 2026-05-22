@@ -1,0 +1,36 @@
+<div class="card">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Sr No</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Price</th>
+            <th>Storage</th>
+            <th>Is Available</th>
+            <th>Edit</th>
+            <th>Remove</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let mobile of getAllMobiles; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ mobile.brand }}</td>
+            <td>{{ mobile.model }}</td>
+            <td>{{ mobile.price }}</td>
+            <td>{{ mobile.storage }}</td>
+            <td>{{ mobile.isAvailable ? "Yes" : "No" }}</td>
+            <td>
+              <button mat-raised-button color="primary">Edit</button>
+            </td>
+            <td>
+              <button mat-raised-button color="warn">Remove</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
